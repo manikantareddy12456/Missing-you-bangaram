@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>Missing You Bangaram ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(
+    #101b36, #394d65, #547c79, #173d32
+  );
+  overflow-x: hidden;
+}
+.nature {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.moon {
+  position: absolute;
+  top: 7%;
+  right: 12%;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #fff2ce;
+  box-shadow: 0 0 60px #fff0bd;
+}
+.mountains {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 55%;
+  background: #344d58;
+  clip-path: polygon(
+    0 35%, 15% 10%, 30% 35%,
+    48% 0, 65% 28%, 80% 8%,
+    100% 38%, 100% 100%, 0 100%
+  );
+}
+.hills {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30%;
+  background: #20483c;
+  border-radius: 50% 60% 0 0;
+}
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #ffeaa0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ffeaa0;
+  animation: glow 4s infinite alternate;
+}
+@keyframes glow {
+  from {opacity: .2; transform: translateY(0);}
+  to {opacity: 1; transform: translateY(-35px);}
+}
+main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 16px 40px;
+}
+.card {
+  width: 100%;
+  max-width: 450px;
+  padding: 28px 20px;
+  background: rgba(16, 35, 43, .86);
+  border: 1px solid #ffffff55;
+  border-radius: 28px;
+  box-shadow: 0 12px 40px #0005;
+}
+h1 {
+  color: #ffe1ae;
+  font-size: 30px;
+}
+p {
+  font-size: 19px;
+  line-height: 1.6;
+}
+button {
+  border: none;
+  border-radius: 30px;
+  background: #f8d9a6;
+  color: #253e36;
+  padding: 12px 22px;
+  margin: 8px;
+  font-size: 17px;
+  cursor: pointer;
+}
+.icon {
+  background: transparent;
+  font-size: 48px;
+  padding: 8px;
+  animation: float 2s infinite;
+}
+@keyframes float {
+  50% {transform: translateY(-8px);}
+}
+.level {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c2e5d4;
+}
+.message {
+  color: #ffe4bb;
+  min-height: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nature">
+  <div class="moon"></div>
+  <div class="mountains"></div>
+  <div class="hills"></div>
+</div>
+
+<main>
+  <div class="card" id="card"></div>
+</main>
+
+<script>
+const card = document.getElementById("card");
+
+for(let i=0; i<35; i++){
+  let f = document.createElement("div");
+  f.className = "firefly";
+  f.style.left = Math.random()*100+"%";
+  f.style.top = Math.random()*100+"%";
+  f.style.animationDelay = Math.random()*4+"s";
+  document.querySelector(".nature").appendChild(f);
+}
+
+const flowerMessages = [
+  "I miss your beautiful smile. ❤️",
+  "I miss our endless conversations. 🌸",
+  "I miss hearing your voice, Bangaram. 🥺"
+];
+
+const starMessages = [
+  "You are always on my mind.",
+  "I wish I could see you right now.",
+  "Even silence reminds me of you.",
+  "I miss our little moments.",
+  "You are so special to me."
+];
+
+function show(n){
+  let html = "";
+
+  if(n === 1){
+    html = `
+      <h1>Hey Bangaram ❤️</h1>
+      <p>Somewhere under this beautiful sky,
+      someone is missing you.</p>
+      <button class="icon"
+      onclick="show(2)">🌙</button>
+      <p>Touch the moon</p>
+    `;
+  }
+
+  if(n === 2){
+    html = `
+      <h1>Flowers for You 🌸</h1>
+      <p>Touch all three flowers.</p>
+      <button class="icon"
+      onclick="reveal(this,0,'flower')">🌸</button>
+      <button class="icon"
+      onclick="reveal(this,1,'flower')">🌺</button>
+      <button class="icon"
+      onclick="reveal(this,2,'flower')">🌷</button>
+      <p class="message" id="msg"></p>
+      <div id="next"></div>
+    `;
+  }
+
+  if(n === 3){
+    html = `
+      <h1>A Little Butterfly 🦋</h1>
+      <p>If I could send a butterfly to you,
+      it would carry all my missing words.</p>
+      <button class="icon" onclick="
+      document.getElementById('msg').textContent=
+      'I wish I could be beside you, Bangaram. ❤️';
+      document.getElementById('next').innerHTML=
+      '<button onclick=show(4)>Continue →</button>';
+      ">🦋</button>
+      <p id="msg" class="message"></p>
+      <div id="next"></div>
+    `;
+  }
+
+  if(n === 4){
+    html = `
+      <h1>A Letter for You 💌</h1>
+      <p>There are some feelings I want to share.</p>
+      <button class="icon" onclick="openLetter()">💌</button>
+      <p>Touch the envelope</p>
+    `;
+  }
+
+  if(n === 5){
+    html = `
+      <h1>Five Little Stars ⭐</h1>
+      <p>Touch every star to reveal a message.</p>
+      ${starMessages.map((m,i)=>`
+      <button class="icon"
+      onclick="reveal(this,${i},'star')">⭐</button>
+      `).join("")}
+      <p class="message" id="msg"></p>
+      <div id="next"></div>
+    `;
+  }
+
+  if(n === 6){
+    html = `
+      <h1>I Miss You, Bangaram ❤️</h1>
+      <p>Aashritha, if missing you were a sky,
+      it would be filled with endless stars.</p>
+
+      <p>I wish I could sit beside you,
+      hold your hand and tell you how
+      special you are to me.</p>
+
+      <p>Take care of yourself, Bangaram.
+      Your smile means so much to me. ❤️</p>
+
+      <p>Forever your well-wisher. 🌙</p>
+      <button onclick="show(1)">Replay 🔄</button>
+    `;
+  }
+
+  card.innerHTML =
+    `<div class="level">LEVEL ${n} OF 6</div>` + html;
+}
+
+function reveal(b,i,type){
+  b.disabled = true;
+  b.textContent = "💖";
+
+  document.getElementById("msg").textContent =
+    type === "flower" ?
+    flowerMessages[i] : starMessages[i];
+
+  let icons = card.querySelectorAll(".icon");
+
+  if([...icons].every(x=>x.disabled)){
+    document.getElementById("next").innerHTML =
+      `<button onclick="show(${type==="flower"?3:6})">
+      Continue →</button>`;
+  }
+}
+
+function openLetter(){
+  card.innerHTML = `
+    <div class="level">LEVEL 4 OF 6</div>
+    <h1>Dear Bangaram ❤️</h1>
+
+    <p>I don't know how to explain
+    how much I miss you.</p>
+
+    <p>Sometimes I wish I could stop time
+    and spend a little longer with you.</p>
+
+    <p>I miss your smile, your voice,
+    your messages and our little moments.</p>
+
+    <p>Even when we are far apart,
+    you remain close to my heart.</p>
+
+    <p>Take care, my Bangaram. 🌸</p>
+
+    <button onclick="show(5)">Continue →</button>
+  `;
+}
+
+show(1);
+</script>
+</body>
+</html>
